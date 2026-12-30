@@ -1,0 +1,10 @@
+flask>=3
+pandas>=2.2
+numpy
+scikit-learn>=1.4
+joblib
+openpyxl
+shap
+pymysql
+cryptography
+python-dotenv

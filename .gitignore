@@ -1,0 +1,14 @@
+.env
+uploads/
+saved_models/
+__pycache__/
+.venv/
+
+.env
+uploads/
+saved_models/
+__pycache__/
+*.zip
+*.csv
+.vscode/
+AutoML-Charts-Update/

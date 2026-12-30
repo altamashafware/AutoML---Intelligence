@@ -1,0 +1,419 @@
+{% set team_name = "MTA Solutions" %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AutoML Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1026;
+      --line: #303957;
+      --mute: #9aa4c7;
+      --grad: linear-gradient(100deg, #5685F7, #8B5CF6)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #E5EAF5;
+      font: 16px/1.6 Inter, system-ui, sans-serif;
+      overflow-x: hidden
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Sora, system-ui, sans-serif;
+      line-height: 1.2
+    }
+
+    h2 {
+      font-size: 2rem;
+      text-align: center
+    }
+
+    p {
+      color: var(--mute)
+    }
+
+    nav,
+    section,
+    footer {
+      max-width: 1100px;
+      margin: auto;
+      padding: 22px
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      align-items: center
+    }
+
+    nav b {
+      margin-right: auto;
+      font-family: Sora, sans-serif
+    }
+
+    nav a {
+      color: var(--mute);
+      text-decoration: none
+    }
+
+    nav a:hover {
+      color: #fff
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 40px;
+      align-items: center;
+      min-height: 80vh
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      margin: 0
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 12px;
+      background: var(--grad);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: .25s
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px #6d5dfc80
+    }
+
+    .orbit {
+      position: relative;
+      aspect-ratio: 1;
+      max-width: 420px;
+      width: 100%;
+      margin: auto;
+      border: 1px dashed #55619a;
+      border-radius: 50%;
+      animation: spin 30s linear infinite
+    }
+
+    .orbit::after {
+      content: "";
+      position: absolute;
+      inset: 28%;
+      border-radius: 50%;
+      background: var(--grad);
+      filter: blur(30px);
+      animation: pulse 4s ease-in-out infinite alternate
+    }
+
+    .orbit span {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      translate: -50% -50%;
+      padding: 9px 15px;
+      border-radius: 30px;
+      background: #182145;
+      border: 1px solid #6d5dfc;
+      animation: spin 30s linear infinite reverse
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes pulse {
+      to {
+        transform: scale(1.35);
+        opacity: .6
+      }
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px
+    }
+
+    .card {
+      position: relative;
+      padding: 26px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: linear-gradient(160deg, #1b2446, #121830);
+      transition: transform .2s, border-color .25s, box-shadow .25s
+    }
+
+    .card:hover {
+      border-color: #8B5CF6;
+      box-shadow: 0 18px 44px #6d5dfc40;
+      transform: translateY(-8px)
+    }
+
+    .team {
+      text-align: center
+    }
+
+    .photo {
+      width: 130px;
+      height: 130px;
+      margin: auto;
+      padding: 4px;
+      border-radius: 50%;
+      background: var(--grad);
+      display: grid;
+      place-items: center;
+      font: 700 2.4rem Sora, sans-serif;
+      transition: .4s
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%
+    }
+
+    .card:hover .photo {
+      transform: scale(1.08) rotate(3deg)
+    }
+
+    .js .reveal {
+      opacity: 0;
+      translate: 0 30px;
+      transition: opacity .7s, translate .7s, transform .2s, box-shadow .25s
+    }
+
+    .js .reveal.show {
+      opacity: 1;
+      translate: 0 0
+    }
+
+    footer {
+      text-align: center;
+      color: var(--mute)
+    }
+
+    :focus-visible {
+      outline: 3px solid #9dbbff
+    }
+
+    @media(max-width:800px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      nav a:not(.btn) {
+        display: none
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
+    }
+
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9;
+      display: none;
+      place-content: center;
+      justify-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 20px;
+      background: radial-gradient(circle, #1d2650, #070a17 70%);
+      transition: opacity .7s, visibility .7s
+    }
+
+    #intro.open {
+      display: grid
+    }
+
+    #intro.gone {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    #intro h2,
+    .brand {
+      margin: 0;
+      font-size: clamp(2.4rem, 8vw, 5rem);
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rise 1.2s both
+    }
+
+    .brand {
+      font: 700 1.6rem Sora, sans-serif
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        letter-spacing: .4em;
+        filter: blur(12px)
+      }
+    }
+
+    .eq {
+      display: flex;
+      gap: 6px;
+      height: 44px;
+      align-items: center
+    }
+
+    .eq i {
+      width: 6px;
+      height: 8px;
+      border-radius: 6px;
+      background: var(--grad)
+    }
+
+    .speaking .eq i {
+      animation: beat .5s ease-in-out infinite alternate
+    }
+
+    .eq i:nth-child(2n) {
+      animation-delay: .2s !important
+    }
+
+    .eq i:nth-child(3n) {
+      animation-delay: .35s !important
+    }
+
+    @keyframes beat {
+      to {
+        height: 44px
+      }
+    }
+
+    #caption {
+      min-height: 3.2em;
+      max-width: 620px
+    }
+
+    button {
+      font: inherit;
+      color: #fff;
+      cursor: pointer;
+      border: 1px solid #6d5dfc;
+      background: transparent;
+      border-radius: 12px;
+      padding: 10px 18px
+    }
+
+    button.btn {
+      border: 0
+    }
+    
+  </style>
+</head>
+
+<body>
+  <div id="intro" role="dialog" aria-label="Welcome">
+    <h2>{{team_name}}</h2>
+    <p>presents AutoML Intelligence</p>
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p id="caption" aria-live="polite"></p>
+    <button class="btn" id="play">Play welcome</button><button id="skip">Enter the site</button>
+  </div>
+  <nav><b>AutoML Intelligence</b><button id="replay">Welcome message</button><a href="#features">Features</a><a
+      href="#team">Our team</a><a class="btn" href="/app">Open workspace</a></nav>
+  <section class="hero">
+    <div>
+      <div class="brand">{{team_name}}</div>
+      <h1>Turn your spreadsheet into a tested model</h1>
+      <p>Upload data, compare machine learning algorithms, understand the results and make predictions in one place.</p>
+      <a class="btn" href="/app">Start with your data</a>
+    </div>
+    <div class="orbit" aria-hidden="true"><span style="--x:50%;--y:0%">Upload</span><span
+        style="--x:97%;--y:35%">Analyse</span><span style="--x:79%;--y:90%">Train</span><span
+        style="--x:21%;--y:90%">Explain</span><span style="--x:3%;--y:35%">Predict</span></div>
+  </section>
+  <section id="features">
+    <h2>What it does</h2>
+    <div class="cards">
+      {% for t,d in [('Checks your data','Finds missing values, duplicates and possible outliers, with
+      charts.'),('Compares models','Tries 8 regression or 7 classification algorithms with
+      cross-validation.'),('Explains results','Shows feature importance and SHAP values, and warns about weak
+      models.'),('Predicts new data','Saves the trained model and returns predictions as a CSV file.')] %}<article
+        class="card reveal">
+        <h3>{{t}}</h3>
+        <p>{{d}}</p>
+      </article>{% endfor %}</div>
+  </section>
+  <section id="team">
+    <h2>Meet the team</h2>
+    <div class="cards">
+      {% for p in team %}<article class="card team reveal">
+        <div class="photo">{% if p.has_photo %}<img src="{{url_for('static', filename='team/' + p.photo)}}"
+            alt="{{p.name}}">{% else %}{{p.name[0]}}{{p.name.split()[-1][0]}}{% endif %}</div>
+        <h3>{{p.name}}</h3>
+        <p><b>{{p.role}}</b></p>
+        <p>{{p.about}}</p>
+      </article>{% endfor %}</div>
+  </section>
+  <footer>AutoML Intelligence, a college machine learning project</footer>
+  <script>
+    if ("IntersectionObserver" in window) {
+      document.documentElement.classList.add("js");
+      const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) e.target.classList.add("show"); }), { threshold: .15 });
+      document.querySelectorAll(".reveal").forEach(el => seen.observe(el));
+    }
+  </script>
+  <script>
+    const intro = document.getElementById("intro"), caption = document.getElementById("caption");
+    const LINES = ["Welcome to AutoML Intelligence.", "Analyze and visualize your data, get a recommended machine learning model, and make predictions with it."];
+    let seen = false; try { seen = sessionStorage.getItem("welcomed"); } catch (e) { }
+    function show() { intro.classList.remove("gone"); intro.classList.add("open"); caption.textContent = ""; document.getElementById("play").focus(); }
+    function close() { if (window.speechSynthesis) speechSynthesis.cancel(); intro.classList.add("gone"); intro.classList.remove("speaking"); try { sessionStorage.setItem("welcomed", "1"); } catch (e) { } }
+    function play() {
+      if (!window.speechSynthesis) { caption.textContent = LINES.join(" "); return; }
+      speechSynthesis.cancel(); intro.classList.add("speaking");
+      LINES.forEach((line, i) => {
+        const u = new SpeechSynthesisUtterance(line); u.lang = "en-US"; u.rate = .95;
+        u.onstart = () => caption.textContent = line;
+        if (i === LINES.length - 1) u.onend = () => setTimeout(close, 900);
+        speechSynthesis.speak(u);
+      });
+    }
+    document.getElementById("play").onclick = play;
+    document.getElementById("skip").onclick = close;
+    document.getElementById("replay").onclick = () => { show(); play(); };
+    addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    if (!seen) show();
+  </script>
+</body>
+
+</html>

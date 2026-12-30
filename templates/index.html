@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoML Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1022;--card:#141b34;--line:#2a3459;--text:#e9ecf8;--mute:#9aa4c7;--blue:#4f8cff;--violet:#8b5cf6;--grad:linear-gradient(100deg,var(--blue),var(--violet))}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;display:grid;grid-template-columns:220px minmax(0,1fr)}
+body::before{content:"";position:fixed;width:520px;height:520px;right:-120px;top:-160px;background:radial-gradient(#8b5cf655,transparent 70%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-180px,120px)}}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.25}h1{font-size:2.2rem;margin:0}h2{margin-top:0}
+a{color:#9dbbff}p{color:var(--mute);max-width:75ch}
+aside{position:sticky;top:0;height:100vh;padding:24px 14px;border-right:1px solid var(--line);background:#0e142b}
+aside b{display:block;font:700 1.1rem Sora,sans-serif;margin:0 10px 24px}
+aside a{display:block;padding:9px 12px;margin:3px 0;border-radius:8px;color:var(--mute);text-decoration:none;transition:.2s}
+aside a:hover{background:#1d2650;color:#fff;transform:translateX(5px)}
+main{padding:32px;max-width:1150px;position:relative;min-width:0}
+.flow{display:flex;gap:8px;margin:22px 0;padding:0;list-style:none}
+.flow li{flex:1;padding-top:10px;color:var(--mute);border-top:4px solid var(--line)}
+.flow li.on{color:#fff;border-image:var(--grad) 1;animation:in .6s both}
+section{background:linear-gradient(160deg,#18203d,var(--card));border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:22px;animation:in .6s both;transition:border-color .25s,box-shadow .25s}
+section:hover{border-color:#6d5dfc;box-shadow:0 14px 40px #6d5dfc22}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.stat{padding:16px;border:1px solid var(--line);border-radius:12px;transition:.25s;color:var(--mute)}
+.stat:hover{transform:translateY(-5px);background:#202a52}
+.stat strong{display:block;color:#fff;font:700 1.6rem Sora,sans-serif;overflow-wrap:anywhere}
+.scroll{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;width:100%}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--mute)}
+tr{transition:background .2s}tr:hover td{background:#232e5a}
+.best td{background:#8b5cf622}
+input,select,button{font:inherit;color:var(--text);background:#0e142b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:5px 8px 5px 0}
+button{background:var(--grad);border:0;font-weight:600;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 24px #6d5dfc80;filter:brightness(1.1)}button:active{transform:scale(.97)}
+.danger{background:#7f2b45}
+:focus-visible{outline:3px solid #9dbbff;outline-offset:2px}
+.drop{position:relative;display:block;text-align:center;padding:28px;margin:10px 0;border:2px dashed #55619a;border-radius:14px;transition:.25s}
+.drop:hover,.drop:focus-within,.drop.over{border-color:var(--violet);background:#8b5cf61a;transform:scale(1.01)}
+.drop input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bar{height:9px;border-radius:9px;background:var(--grad);margin:3px 0 12px;animation:grow 1s ease-out both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.warn{color:#ffd28a;background:#ffb02014;border-left:4px solid #ffb020;border-radius:8px;padding:10px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}.grid>div{min-width:0}.grid .wide{grid-column:1/-1}
+#busy{position:fixed;inset:0;display:none;place-content:center;justify-items:center;background:#0b1022e6;z-index:9}
+#busy i{width:64px;height:64px;border-radius:50%;border:6px solid var(--line);border-top-color:var(--violet);border-right-color:var(--blue);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:800px){body{display:block}aside{position:static;height:auto;display:flex;overflow-x:auto;padding:10px}aside b{display:none}aside a{white-space:nowrap}main{padding:16px}.grid{grid-template-columns:1fr}.flow{font-size:12px}h1{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}#busy i{border-color:var(--violet)}}
+.chart{min-height:360px;border:1px solid #303957;border-radius:16px;background:#151B35;transition:transform .25s,box-shadow .25s,border-color .25s}
+.chart:hover{transform:translateY(-5px);border-color:var(--violet);box-shadow:0 16px 36px #8B5CF640}
+.chart.go{animation:wipe 1s ease-out}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+#train form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;align-items:end}
+#train label{display:flex;flex-direction:column;gap:6px;min-width:0}
+#train select,#train input,#train button{width:100%;margin:0}
+</style></head><body>
+{% macro token() %}<input type="hidden" name="token" value="{{session.token}}">{% endmacro %}
+{% macro drop(accept) %}<label class="drop"><span>Drop a file here or click to browse</span><input type="file" name="file" accept="{{accept}}" required></label>{% endmacro %}
+<aside><b>AutoML Intelligence</b><a href="/">Home and team</a><a href="/app">Workspace</a>
+{% if data %}<a href="#quality">Data quality</a><a href="#analysis">Charts</a><a href="#train">Train</a>{% endif %}
+{% if report %}<a href="#results">Results</a><a href="#explain">Explanations</a>{% endif %}
+{% if model_id %}<a href="#predict">Predict</a>{% endif %}<a href="#history">History</a><form method="post" action="/logout">{{token()}}<p>Signed in as {{session.user}}</p><button>Log out</button></form></aside>
+<main><h1>From spreadsheet to tested model</h1>
+<p>Upload your data, compare algorithms and see how far you can trust the result.</p>
+{% set stage = 5 if why or result else 4 if report else 2 if data else 1 %}
+<ol class="flow">{% for s in ['Upload','Analyse','Train','Explain','Predict'] %}<li class="{{'on' if loop.index<=stage}}" style="animation-delay:{{loop.index0*0.12}}s">{{s}}</li>{% endfor %}</ol>
+{% for msg in get_flashed_messages() %}<p class="warn" role="alert">{{msg}}</p>{% endfor %}
+<section><h2>Upload a dataset</h2><form method="post" action="/upload" enctype="multipart/form-data">{{token()}}{{drop('.csv,.xlsx')}}<button>Check data quality</button></form></section>
+{% if data %}<section id="quality"><h2>Data quality</h2><div class="stats"><div class="stat"><strong data-n="{{data.rows}}">{{data.rows}}</strong>rows</div><div class="stat"><strong data-n="{{data.columns|length}}">{{data.columns|length}}</strong>columns</div><div class="stat"><strong data-n="{{data.duplicates}}">{{data.duplicates}}</strong>duplicates</div></div>
+<div class="scroll"><table><tr><th>Column<th>Type<th>Missing<th>Unique</tr>{% for c in data.columns %}<tr><td>{{c.name}}<td>{{c.type}}<td>{{c.missing}}<td>{{c.unique}}</tr>{% endfor %}</table></div>
+<h3>Preview</h3><div class="scroll">{{preview|safe}}</div></section>
+<section id="analysis"><h2>Exploratory analysis</h2><p>Charts cover the first 12 columns.</p>{% for n in outliers %}<p class="warn">{{n}}</p>{% endfor %}<div id="eda" class="grid"></div></section>
+<section id="train"><h2>Train models</h2><form method="post" action="/train/{{upload_id}}">{{token()}}
+<label>Target <select name="target">{% for c in data.columns %}<option {% if loop.last %}selected{% endif %}>{{c.name}}</option>{% endfor %}</select></label>
+<label>Problem type <select name="task"><option value="auto">Detect automatically</option><option>classification</option><option>regression</option></select></label>
+<label>Tune best model <select name="tune"><option value="none">No</option><option value="random">Randomized search</option><option value="grid">Grid search</option></select></label>
+<label>Iterations <input type="number" name="n_iter" value="8" min="1" max="20"></label>
+<label>CV folds <input type="number" name="folds" value="5" min="3" max="10"></label>
+<button>Train models</button></form></section>{% endif %}
+{% if report %}<section id="results"><h2>Recommended: {{report.best}}</h2>
+<div class="stats"><div class="stat"><strong>{{'%.3f'|format(report.results[0].cv|abs)}}</strong>cross-validated {{'macro F1' if report.task=='classification' else 'RMSE'}}</div><div class="stat"><strong data-n="{{report.rows}}">{{report.rows}}</strong>rows used</div><div class="stat"><strong>{{report.target}}</strong>{{report.task}} target</div></div>
+<div class="scroll"><table><tr><th>Model<th>CV mean ± sd{% for k in report.results[0].test %}<th>{{k}}{% endfor %}</tr>
+{% for r in report.results %}<tr class="{{'best' if loop.first}}"><td>{{r.model}}<td>{{'%.3f'|format(r.cv|abs)}} ± {{'%.3f'|format(r.cv_std)}}{% for v in r.test.values() %}<td>{{'%.3f'|format(v)}}{% endfor %}</tr>{% endfor %}</table></div>
+<div id="cmp" class="grid"></div>
+<h3>Reliability risks</h3>{% for level,text in report.risks %}<p class="warn">{{level}}: {{text}}</p>{% else %}<p>No risks flagged. This does not guarantee reliability.</p>{% endfor %}</section>
+<section id="explain"><h2>Explanations</h2><h3>Influential features</h3><p>Score lost when a feature is shuffled. This is not proof of cause.</p>
+{% set top = report.importance[0][1] %}{% for n,v in report.importance %}<div>{{n}} ({{'%.3f'|format(v)}})<div class="bar" style="width:{{(100*v/top) if top>0 and v>0 else 0}}%"></div></div>{% endfor %}
+{% if report.tuning %}{% set u = report.tuning %}<h3>Tuning</h3><p>{{u.metric}}: cross-validation {{'%.3f'|format(u.baseline_cv)}} before, {{'%.3f'|format(u.tuned_cv)}} after. Test {{'%.3f'|format(u.baseline_test)}} before, {{'%.3f'|format(u.tuned_test)}} after.</p>
+<p>{{'Tuned model saved' if u.used else 'No cross-validation gain, so the original model was saved'}}. Best settings tried: {{u.params}}</p>{% endif %}
+{% if report.shap %}<h3>SHAP summary</h3><p>Average size of each feature's effect on up to 20 test rows.</p>{% set big = report.shap[0][1] %}{% for n,v in report.shap %}<div>{{n}}: {{'%.3f'|format(v)}}<div class="bar" style="width:{{(100*v/big) if big>0 else 0}}%"></div></div>{% endfor %}{% endif %}
+<h3>Preprocessing decisions</h3><p>Median or most-frequent filling, scaling and one-hot encoding, fitted on training folds only.</p>{% for n in report.notes %}<p>{{n}}</p>{% endfor %}</section>{% endif %}
+{% if model_id %}<section id="predict"><h2>Predict</h2><p><a href="/model/{{model_id}}">Model report</a>, <a href="/model/{{model_id}}/download">download model</a></p>
+<form method="post" action="/model/{{model_id}}/predict" enctype="multipart/form-data">{{token()}}{{drop('.csv')}}<label>Explain row <input type="number" name="row" value="1" min="1"></label><button>Predict</button></form>
+{% for w in warns %}<p class="warn">{{w}}</p>{% endfor %}
+{% if why %}<h3>Why row {{why.row}} was predicted as {{why.prediction}}</h3><p>For categories, positive values support this prediction. For numeric predictions, positive values raise it.</p>{% for n,v in why['items'] %}<div>{{n}}: {{'%+.3f'|format(v)}}</div>{% endfor %}{% endif %}
+{% if result %}<p><a href="/result/{{result}}">Download predictions</a></p><div class="scroll">{{table|safe}}</div>{% endif %}
+<form method="post" action="/model/{{model_id}}/delete" data-confirm="Delete this model permanently?">{{token()}}<button class="danger">Delete this model</button></form></section>{% endif %}
+<section id="history"><h2>Experiment history</h2>{% if runs is none %}<p>MySQL is not connected. See the README.</p>{% elif not runs %}<p>No experiments yet. Upload a dataset to start one.</p>{% else %}<div class="scroll"><table><tr><th>Date<th>Dataset<th>Target<th>Best model<th>CV score<th>Action</tr>
+{% for i,d,f,r in runs %}<tr><td>{{d}}<td>{{f}}<td>{{r.target}}<td><a href="/model/{{i}}">{{r.best}}</a><td>{{'%.3f'|format(r.results[0].cv|abs)}}<td><form method="post" action="/model/{{i}}/delete" data-confirm="Delete this run and its saved model permanently?">{{token()}}<button class="danger">Delete</button></form></tr>{% endfor %}</table></div>
+<form method="post" action="/history/clear" data-confirm="Delete ALL history and saved models permanently?">{{token()}}<button class="danger">Clear all history</button></form>{% endif %}</section></main>
+<div id="busy" role="status"><i></i><p>Working on your data…</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+<script>
+const COLORS = ["#5685F7","#8B5CF6","#2DD4BF","#FBBF24","#EF476F","#E5EAF5"];
+const SCALE = [[0,"#EF476F"],[.5,"#303957"],[1,"#2DD4BF"]];
+const watch = new IntersectionObserver(list => list.forEach(e => {
+  if (!e.isIntersecting) return;
+  watch.unobserve(e.target); e.target.plot(); e.target.classList.add("go");
+}), {rootMargin:"60px"});
+function draw(id, title, data, extra, wide){
+  const el = document.getElementById(id).appendChild(document.createElement("div"));
+  el.className = wide ? "chart wide" : "chart";
+  data.forEach(d => {
+    if (d.type === "bar") d.marker = Object.assign({cornerradius:6}, d.marker || (data.length === 1 ? {color:title.startsWith("Missing") ? "#EF476F" : d.orientation === "h" ? "#8B5CF6" : "#5685F7"} : {}));
+    if (d.type === "violin") Object.assign(d, {fillcolor:"#8B5CF666", line:{color:"#8B5CF6"}, box:{visible:true}, meanline:{visible:true}, points:"outliers", marker:{color:"#EF476F", size:7}});
+    if (d.type === "pie") Object.assign(d, {marker:{colors:COLORS, line:{color:"#151B35", width:4}}, textinfo:"percent+label", pull:.025});
+  });
+  el.plot = () => Plotly.newPlot(el, data, Object.assign({title:{text:title, font:{family:"Sora, sans-serif", size:15}}, height:360,
+    paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)", colorway:COLORS, font:{color:"#E5EAF5", size:13},
+    margin:{t:60, l:50, r:20, b:50}, hoverlabel:{bgcolor:"#1d2650", bordercolor:"#8B5CF6"},
+    xaxis:{automargin:true, gridcolor:"#303957", zeroline:false}, yaxis:{automargin:true, gridcolor:"#303957", zeroline:false}}, extra),
+    {responsive:true, displayModeBar:false});
+  watch.observe(el);
+}
+function heat(x, y, z, more){ return [Object.assign({type:"heatmap", x:x, y:y, z:z, texttemplate:"%{z}", xgap:4, ygap:4}, more)]; }
+{{ (figs or [])|tojson }}.forEach(f => {
+  const d = f.data[0];
+  draw("eda", f.title, d.type === "heatmap" ? heat(d.x, d.y, d.z, {zmin:-1, zmax:1, colorscale:SCALE}) : f.data, {}, f.wide);
+});
+const rep = {{ (report or none)|tojson }};
+if (rep) {
+  const names = rep.results.map(r => r.model), keys = Object.keys(rep.results[0].test), clf = rep.task === "classification";
+  const cv = rep.results.map(r => Math.abs(r.cv));
+  draw("cmp", clf ? "Leaderboard: cross-validated macro F1 (higher is better)" : "Leaderboard: cross-validated RMSE (lower is better)",
+    [{type:"bar", x:names, y:cv, text:cv.map(v => v.toFixed(3)), textposition:"inside",
+      marker:{color:names.map(n => n === rep.best ? "#FBBF24" : "#5685F7")}, error_y:{type:"data", color:"#9aa4c7", array:rep.results.map(r => r.cv_std)}}], {}, true);
+  if (clf) draw("cmp", "Top 3 models across test metrics", rep.results.slice(0,3).map(r => ({type:"scatterpolar", name:r.model, fill:"toself", opacity:.75,
+    r:keys.concat(keys[0]).map(k => r.test[k]), theta:keys.concat(keys[0])})),
+    {polar:{bgcolor:"rgba(0,0,0,0)", radialaxis:{range:[0,1], gridcolor:"#303957"}, angularaxis:{gridcolor:"#303957"}}, legend:{orientation:"h"}}, true);
+  const groups = clf ? [["Test scores", keys]] : [["Test errors", ["MAE","RMSE"]], ["Test R2", ["R2"]]];
+  groups.forEach(([title, ks]) => draw("cmp", title, ks.map(k => ({type:"bar", name:k, x:names, y:rep.results.map(r => r.test[k])})), {barmode:"group", legend:{orientation:"h", y:1.08}}, true));
+  const c = rep.confusion;
+  if (c) draw("cmp", "Confusion matrix on test data: " + rep.best, heat(c.labels, c.labels, c.matrix, {colorscale:[[0,"#151B35"],[1,"#8B5CF6"]]}),
+    {xaxis:{title:{text:"Predicted"}, type:"category"}, yaxis:{title:{text:"Actual"}, type:"category", autorange:"reversed", automargin:true}}, true);
+}
+</script>
+<script>
+const busy = document.getElementById("busy");
+document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => {
+  if (f.dataset.confirm) { if (!confirm(f.dataset.confirm)) e.preventDefault(); return; }
+  busy.style.display = "grid";
+}));
+addEventListener("pageshow", () => busy.style.display = "none");
+document.querySelectorAll(".drop").forEach(d => {
+  d.addEventListener("dragover", () => d.classList.add("over"));
+  ["dragleave","drop"].forEach(n => d.addEventListener(n, () => d.classList.remove("over")));
+  d.querySelector("input").addEventListener("change", e => d.querySelector("span").textContent = e.target.files[0]?.name || "Drop a file here or click to browse");
+});
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("[data-n]").forEach(el => {
+  const end = +el.dataset.n, start = performance.now();
+  (function step(t){ const k = Math.min(Math.max((t-start)/800, 0), 1); el.textContent = Math.round(end*k); if (k < 1) requestAnimationFrame(step); })(start);
+});
+</script>
+</body></html>
